@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aklan University | Student Portal</title>
+
+<style>
+:root {
+    --primary: #173B67;
+    --secondary: #087A3D;
+    --accent: #E5AD24;
+    --background: #F7F8F4;
+    --text: #263445;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 4px solid var(--accent);
+}
+
+.logo {
+    width: 68px;
+    height: 76px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.university-name {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.university-subtitle {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: .85;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    background: white;
+    padding: 13px 7%;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+    color: #555;
+}
+
+.navbar span:first-child {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+.card {
+    background: var(--white);
+    width: 100%;
+    max-width: 460px;
+    border-radius: 10px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+/* PAGE TRANSITIONS */
+
+.page {
+    display: none;
+    animation: fadeIn .35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOGIN */
+
+.card-logo {
+    text-align: center;
+    color: var(--secondary);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.login-title {
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.login-description {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dbe2;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(8,122,61,.12);
+}
+
+.button {
+    width: 100%;
+    padding: 14px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.button:hover {
+    background: var(--primary);
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.security-note {
+    background: #f6f8fa;
+    border-left: 4px solid var(--accent);
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #666;
+    margin-top: 25px;
+}
+
+/* VERIFICATION HEADER */
+
+.verification-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.verification-icon {
+    width: 48px;
+    height: 48px;
+    background: #edf3f8;
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    font-size: 22px;
+}
+
+.verification-header h2 {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.verification-header p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* PHOTO PUZZLE INTERFACE */
+
+.puzzle-instructions {
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.puzzle-frame {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 7px;
+    border: 1px solid #ddd;
+    line-height: 0;
+    background: #e5e9ed;
+    touch-action: pan-y;
+}
+
+#puzzleCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* DRAGGABLE PIECE IS OVER THE PHOTO */
+
+#pieceCanvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 76px;
+    height: 76px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+    z-index: 5;
+}
+
+#pieceCanvas:active {
+    cursor: grabbing;
+}
+
+/* PUZZLE STATUS */
+
+.slider-status {
+    font-size: 12px;
+    text-align: center;
+    color: #777;
+    margin-top: 15px;
+    min-height: 18px;
+    line-height: 1.5;
+}
+
+.slider-status.verified {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.slider-status.error {
+    color: #b45309;
+    font-weight: bold;
+}
+
+/* RESET BUTTON */
+
+.reset-button {
+    display: block;
+    margin: 12px auto 0;
+    background: none;
+    border: none;
+    color: var(--secondary);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* SUCCESS PAGE */
+
+#successPage {
+    text-align: center;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e8f5ed;
+    color: var(--secondary);
+    font-size: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+#successPage h2 {
+    color: var(--secondary);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+#successPage p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.exit-fallback {
+    display: none;
+    font-size: 12px !important;
+    margin-top: 18px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    line-height: 1.8;
+    border-top: 3px solid var(--accent);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        width: 55px;
+        height: 65px;
+    }
+
+    .university-name {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    .university-subtitle {
+        font-size: 10px;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .navbar {
+        padding: 12px 5%;
+        gap: 13px;
+        font-size: 11px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        <img src="aklan-university.png"
+             alt="Aklan University Logo">
+    </div>
+
+    <div>
+        <div class="university-name">
+            AKLAN UNIVERSITY
+        </div>
+
+        <div class="university-subtitle">
+            Student Information Portal
+        </div>
+    </div>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+    <span>HOME</span>
+    <span>STUDENT SERVICES</span>
+    <span>ACADEMICS</span>
+    <span>HELP DESK</span>
+</nav>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<div class="card">
+
+    <!-- PAGE 1: LOGIN -->
+
+    <section id="loginPage" class="page active">
+
+        <div class="card-logo">✦</div>
+
+        <h2 class="login-title">
+            Student Portal Login
+        </h2>
+
+        <p class="login-description">
+            Welcome! Please sign in to verify
+            your university account.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="username">
+                    Student ID / Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your student ID"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="button">
+                SIGN IN
+            </button>
+
+        </form>
+
+        <span class="forgot">
+            Forgot Password?
+        </span>
+
+        <div class="security-note">
+            <strong>Security Reminder:</strong>
+            Keep your account information private.
+            Never share your password with anyone.
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2: IMAGE PUZZLE -->
+
+    <section id="verificationPage" class="page">
+
+        <div class="verification-header">
+
+            <div class="verification-icon">
+                ◈
+            </div>
+
+            <h2>Security Verification</h2>
+
+            <p>
+                Complete the image puzzle to continue.
+                Drag the missing piece to its correct position.
+            </p>
+
+        </div>
+
+        <div class="puzzle-instructions">
+            Move the puzzle piece to complete the image
+        </div>
+
+        <!-- THE PUZZLE PIECE IS INSIDE THIS PHOTO FRAME -->
+
+        <div class="puzzle-frame" id="puzzleFrame">
+
+            <canvas
+                id="puzzleCanvas"
+                width="400"
+                height="300">
+            </canvas>
+
+            <canvas
+                id="pieceCanvas"
+                width="76"
+                height="76"
+                aria-label="Draggable puzzle piece">
+            </canvas>
+
+        </div>
+
+        <div
+            id="sliderStatus"
+            class="slider-status"
+            aria-live="polite">
+            Drag the puzzle piece to the missing spot.
+        </div>
+
+        <button
+            type="button"
+            class="reset-button"
+            id="resetButton">
+            Reset puzzle
+        </button>
+
+    </section>
+
+
+    <!-- PAGE 3: SUCCESS -->
+
+    <section id="successPage" class="page">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Verification Successful</h2>
+
+        <p>
+            Your verification has been recorded.
+            You may now return to your previous activity.
+        </p>
+
+        <button
+            type="button"
+            class="button"
+            onclick="returnToActivity()">
+            GO BACK TO ACTIVITY
+        </button>
+
+        <p id="exitFallback" class="exit-fallback">
+            You may now close this browser tab
+            to return to your previous activity.
+        </p>
+
+    </section>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    © 2026 Aklan University
+    <br>
+    Student Information Portal
+    <br>
+    FICTIONAL INCIDENT RESPONSE
+</footer>
+
+
+<script>
+
+/* =====================================
+   1. PAGE NAVIGATION
+===================================== */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================
+   2. LOGIN FORM
+===================================== */
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Training simulation only.
+    // Do not read, save, or transmit credentials.
+
+    showPage("verificationPage");
+
+    if (puzzleImage.complete && puzzleImage.naturalWidth) {
+        initializePuzzle();
+    }
+
+});
+
+
+/* =====================================
+   3. PUZZLE ELEMENTS
+===================================== */
+
+const puzzleCanvas =
+    document.getElementById("puzzleCanvas");
+
+const puzzleCtx =
+    puzzleCanvas.getContext("2d");
+
+const pieceCanvas =
+    document.getElementById("pieceCanvas");
+
+const pieceCtx =
+    pieceCanvas.getContext("2d");
+
+const puzzleFrame =
+    document.getElementById("puzzleFrame");
+
+const sliderStatus =
+    document.getElementById("sliderStatus");
+
+const resetButton =
+    document.getElementById("resetButton");
+
+
+/* =====================================
+   4. PUZZLE SETTINGS
+===================================== */
+
+const PHOTO_WIDTH = 400;
+const PHOTO_HEIGHT = 300;
+
+const PIECE_SIZE = 58;
+const TAB = 9;
+
+const PIECE_CANVAS_SIZE = PIECE_SIZE + TAB * 2;
+
+// Position of missing piece in photograph.
+
+const TARGET_X = 245;
+const TARGET_Y = 145;
+
+const TARGET_LEFT = TARGET_X - TAB;
+const TARGET_TOP = TARGET_Y - TAB;
+
+let currentX = 0;
+let maxX = 0;
+let displayScale = 1;
+
+let dragging = false;
+let verified = false;
+let initialized = false;
+
+let startPointerX = 0;
+let startPieceX = 0;
+
+
+/* =====================================
+   5. LOAD AUTUMN IMAGE
+===================================== */
+
+const puzzleImage = new Image();
+
+puzzleImage.onload = function() {
+
+    if (
+        document.getElementById("verificationPage")
+        .classList.contains("active")
+    ) {
+        initializePuzzle();
+    }
+
+};
+
+puzzleImage.onerror = function() {
+
+    sliderStatus.textContent =
+        "Unable to load verification.jpg. Check your image filename.";
+
+};
+
+puzzleImage.src = "verification.jpg";
+
+
+/* =====================================
+   6. DRAW PHOTO TO CANVAS
+===================================== */
+
+function drawPhoto(ctx) {
+
+    const scale = Math.max(
+        PHOTO_WIDTH / puzzleImage.width,
+        PHOTO_HEIGHT / puzzleImage.height
+    );
+
+    const width = puzzleImage.width * scale;
+    const height = puzzleImage.height * scale;
+
+    const x = (PHOTO_WIDTH - width) / 2;
+    const y = (PHOTO_HEIGHT - height) / 2;
+
+    ctx.drawImage(
+        puzzleImage,
+        x,
+        y,
+        width,
+        height
+    );
+
+}
+
+
+/* =====================================
+   7. DRAW JIGSAW SHAPE
+===================================== */
+
+function drawPuzzleShape(ctx, x, y) {
+
+    const s = PIECE_SIZE;
+    const t = TAB;
+
+    ctx.beginPath();
+
+    // Top edge
+
+    ctx.moveTo(x + t, y + t);
+
+    ctx.lineTo(x + 25 + t, y + t);
+
+    ctx.bezierCurveTo(
+        x + 25 + t, y - 1 + t,
+        x + 51 + t, y - 1 + t,
+        x + 51 + t, y + t
+    );
+
+    ctx.lineTo(x + s + t, y + t);
+
+    // Right edge
+
+    ctx.lineTo(x + s + t, y + 25 + t);
+
+    ctx.bezierCurveTo(
+        x + s + 10 + t, y + 25 + t,
+        x + s + 10 + t, y + 51 + t,
+        x + s + t, y + 51 + t
+    );
+
+    ctx.lineTo(x + s + t, y + s + t);
+
+    // Bottom edge
+
+    ctx.lineTo(x + 51 + t, y + s + t);
+
+    ctx.bezierCurveTo(
+        x + 51 + t, y + s + 10 + t,
+        x + 25 + t, y + s + 10 + t,
+        x + 25 + t, y + s + t
+    );
+
+    ctx.lineTo(x + t, y + s + t);
+
+    // Left edge
+
+    ctx.lineTo(x + t, y + 51 + t);
+
+    ctx.bezierCurveTo(
+        x - 1 + t, y + 51 + t,
+        x - 1 + t, y + 25 + t,
+        x + t, y + 25 + t
+    );
+
+    ctx.closePath();
+
+}
+
+
+/* =====================================
+   8. DRAW MISSING SECTION
+===================================== */
+
+function drawMissingArea() {
+
+    puzzleCtx.clearRect(
+        0,
+        0,
+        PHOTO_WIDTH,
+        PHOTO_HEIGHT
+    );
+
+    // Draw the complete autumn photograph.
+
+    drawPhoto(puzzleCtx);
+
+    // Create the missing puzzle shape.
+
+    drawPuzzleShape(
+        puzzleCtx,
+        TARGET_LEFT,
+        TARGET_TOP
+    );
+
+    // Darken the missing area.
+
+    puzzleCtx.fillStyle = "rgba(0,0,0,0.50)";
+    puzzleCtx.fill();
+
+    // Dashed outline.
+
+    puzzleCtx.strokeStyle = "#FFFFFF";
+    puzzleCtx.lineWidth = 2;
+    puzzleCtx.setLineDash([5, 4]);
+    puzzleCtx.stroke();
+
+    puzzleCtx.setLineDash([]);
+
+}
+
+
+/* =====================================
+   9. GENERATE MATCHING PUZZLE PIECE
+===================================== */
+
+function drawMatchingPiece() {
+
+    pieceCtx.clearRect(
+        0,
+        0,
+        PIECE_CANVAS_SIZE,
+        PIECE_CANVAS_SIZE
+    );
+
+    // Clip the source image using the same
+    // jigsaw shape as the missing area.
+
+    pieceCtx.save();
+
+    drawPuzzleShape(pieceCtx, 0, 0);
+
+    pieceCtx.clip();
+
+    // Copy the matching section from the photograph.
+
+    pieceCtx.drawImage(
+        puzzleCanvas,
+        TARGET_LEFT,
+        TARGET_TOP,
+        PIECE_CANVAS_SIZE,
+        PIECE_CANVAS_SIZE,
+        0,
+        0,
+        PIECE_CANVAS_SIZE,
+        PIECE_CANVAS_SIZE
+    );
+
+    pieceCtx.restore();
+
+    // White border around the puzzle piece.
+
+    pieceCtx.save();
+
+    drawPuzzleShape(pieceCtx, 0, 0);
+
+    pieceCtx.strokeStyle = "#FFFFFF";
+    pieceCtx.lineWidth = 2;
+    pieceCtx.stroke();
+
+    pieceCtx.restore();
+
+}
+
+
+/* =====================================
+   10. INITIALIZE PUZZLE
+===================================== */
+
+function initializePuzzle() {
+
+    if (!puzzleImage.naturalWidth) {
+        return;
+    }
+
+    verified = false;
+    dragging = false;
+    initialized = true;
+
+    // Draw photograph and missing section.
+
+    drawMissingArea();
+
+    // Generate the matching piece.
+
+    drawMatchingPiece();
+
+    // Reset the piece position.
+
+    currentX = 0;
+
+    sliderStatus.textContent =
+        "Drag the puzzle piece to the missing spot.";
+
+    sliderStatus.className = "slider-status";
+
+    pieceCanvas.style.transition = "none";
+
+    updateDimensions();
+
+}
+
+
+/* =====================================
+   11. RESPONSIVE DIMENSIONS
+===================================== */
+
+function updateDimensions() {
+
+    const frameWidth = puzzleFrame.clientWidth;
+
+    displayScale = frameWidth / PHOTO_WIDTH;
+
+    maxX = TARGET_LEFT * displayScale;
+
+    const displayedPieceSize =
+        PIECE_CANVAS_SIZE * displayScale;
+
+    pieceCanvas.style.width =
+        displayedPieceSize + "px";
+
+    pieceCanvas.style.height =
+        displayedPieceSize + "px";
+
+    pieceCanvas.style.top =
+        TARGET_TOP * displayScale + "px";
+
+    setPiecePosition(currentX);
+
+}
+
+
+/* =====================================
+   12. MOVE PIECE OVER PHOTO
+===================================== */
+
+function setPiecePosition(x) {
+
+    currentX = Math.max(
+        0,
+        Math.min(x, maxX)
+    );
+
+    pieceCanvas.style.left =
+        currentX + "px";
+
+}
+
+
+/* =====================================
+   13. POINTER DRAGGING
+===================================== */
+
+pieceCanvas.addEventListener(
+    "pointerdown",
+    function(event) {
+
+        if (!initialized || verified) {
+            return;
+        }
+
+        dragging = true;
+
+        startPointerX = event.clientX;
+        startPieceX = currentX;
+
+        pieceCanvas.setPointerCapture(event.pointerId);
+
+    }
+);
+
+
+pieceCanvas.addEventListener(
+    "pointermove",
+    function(event) {
+
+        if (!dragging || verified) {
+            return;
+        }
+
+        const movement =
+            event.clientX - startPointerX;
+
+        setPiecePosition(
+            startPieceX + movement
+        );
+
+    }
+);
+
+
+pieceCanvas.addEventListener(
+    "pointerup",
+    function() {
+
+        if (!dragging || verified) {
+            return;
+        }
+
+        dragging = false;
+
+        checkPuzzle();
+
+    }
+);
+
+
+pieceCanvas.addEventListener(
+    "pointercancel",
+    function() {
+
+        if (!dragging) {
+            return;
+        }
+
+        dragging = false;
+
+        checkPuzzle();
+
+    }
+);
+
+
+/* =====================================
+   14. CHECK CORRECT POSITION
+===================================== */
+
+function checkPuzzle() {
+
+    const tolerance = 7 * displayScale;
+
+    const difference = Math.abs(
+        currentX - maxX
+    );
+
+    if (difference <= tolerance) {
+
+        verified = true;
+
+        setPiecePosition(maxX);
+
+        sliderStatus.textContent =
+            "✓ Puzzle completed! Verification successful.";
+
+        sliderStatus.className =
+            "slider-status verified";
+
+        pieceCanvas.style.cursor = "default";
+
+        resetButton.style.display = "none";
+
+        setTimeout(function() {
+
+            showPage("successPage");
+
+        }, 800);
+
+    } else {
+
+        sliderStatus.textContent =
+            "Incorrect position. Please try again.";
+
+        sliderStatus.className =
+            "slider-status error";
+
+        // Animate piece back to starting position.
+
+        pieceCanvas.style.transition =
+            "left 0.25s ease";
+
+        setPiecePosition(0);
+
+        setTimeout(function() {
+
+            pieceCanvas.style.transition = "none";
+
+            sliderStatus.textContent =
+                "Drag the puzzle piece to the missing spot.";
+
+            sliderStatus.className =
+                "slider-status";
+
+        }, 850);
+
+    }
+
+}
+
+
+/* =====================================
+   15. RESET PUZZLE
+===================================== */
+
+resetButton.addEventListener("click", function() {
+
+    if (verified) {
+        return;
+    }
+
+    pieceCanvas.style.transition =
+        "left 0.2s ease";
+
+    setPiecePosition(0);
+
+    sliderStatus.textContent =
+        "Puzzle reset. Try again.";
+
+    sliderStatus.className =
+        "slider-status";
+
+    setTimeout(function() {
+
+        pieceCanvas.style.transition = "none";
+
+    }, 250);
+
+});
+
+
+/* =====================================
+   16. WINDOW RESIZE
+===================================== */
+
+window.addEventListener("resize", function() {
+
+    if (!initialized || verified) {
+        return;
+    }
+
+    updateDimensions();
+
+});
+
+
+/* =====================================
+   17. RETURN TO PREVIOUS ACTIVITY
+===================================== */
+
+function returnToActivity() {
+
+    if (window.history.length > 1) {
+
+        window.history.back();
+
+        return;
+
+    }
+
+    document.getElementById("exitFallback")
+        .style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
